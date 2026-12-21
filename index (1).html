@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4e2c4">
+<title>Атаға — туған күніңізбен!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#fff9ed,#f0dfc4 55%,#d9bd96);font-family:Georgia,serif;color:#503a28}
+.card{width:min(700px,100%);padding:clamp(25px,6vw,55px);text-align:center;background:#fffaf1ed;border:1px solid #d5b783;border-radius:28px;box-shadow:0 18px 55px #65432325;position:relative;overflow:hidden}
+.spark{color:#b38b4e;font-size:25px;letter-spacing:8px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;color:#a17b4a;margin:18px 0 10px}
+h1{font-size:clamp(36px,8vw,60px);line-height:1.1;color:#875c30;margin:0}
+p{font-size:clamp(17px,3.6vw,20px);line-height:1.75;margin:16px auto;max-width:560px}
+.rule{width:90px;height:2px;background:#c8a46b;margin:25px auto}
+.note{background:#f6ead5;border:1px solid #ead6b2;border-radius:18px;padding:18px;margin:22px 0}
+button{border:0;border-radius:999px;background:#93683b;color:white;font-size:16px;padding:14px 24px;margin-top:10px;cursor:pointer;box-shadow:0 6px 15px #76512c30}
+button:active{transform:scale(.97)}button:disabled{opacity:.65}
+#surprise{display:none;animation:appear .6s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.footer{color:#987447;margin-top:28px;font-size:18px}
+.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall 3s linear forwards;font-size:22px}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="spark">✧ ❀ ✧</div>
+  <div class="eyebrow">АРДАҒЫ АТАМА</div>
+  <h1>Туған күніңізбен,<br>ата!</h1>
+  <div class="rule"></div>
+  <p><b>Қымбатты атам!</b></p>
+  <p>Сізді туған күніңізбен шын жүректен құттықтаймын! Сізге зор денсаулық, ұзақ ғұмыр, мол бақыт және әр күніңізге қуаныш тілеймін.</p>
+  <div class="note">
+    <p>Әрдайым аман-есен болып, жүзіңізден күлкі кетпесін. Отбасымыздың ортасында қадірлі болып, жақындарыңыздың қызығы мен қуанышына бөлене беріңіз!</p>
+    <p><b>Біз сізді жақсы көреміз!</b></p>
+  </div>
+  <button id="open">🎁 Сюрпризді ашу</button>
+  <div id="surprise" class="note">
+    <div style="font-size:34px">♡</div>
+    <p><b>Ата, сіз — біздің мақтанышымыз!</b></p>
+    <p>Ақылыңыз бен мейіріміңіз үшін рақмет. Алла сізге күш-қуат, береке және баянды ғұмыр берсін!</p>
+    <div class="spark">✧ ♡ ✧</div>
+  </div>
+  <div class="footer">Ізгі ниетпен, немереңіз ♡</div>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',function(){
+ document.getElementById('surprise').style.display='block';
+ this.textContent='♡ Сюрприз ашылды!';
+ this.disabled=true;
+ ['✦','❀','♡','✧','🎉'].forEach((s,i)=>{for(let j=0;j<4;j++){let e=document.createElement('span');e.className='confetti';e.textContent=s;e.style.left=Math.random()*100+'vw';e.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}});
+});
+</script>
+</body>
+</html>
